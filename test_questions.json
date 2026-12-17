@@ -1,0 +1,74 @@
+[
+  {
+    "question": "What architecture does Attention Is All You Need introduce?",
+    "expected_answer": "Transformer, an architecture based on attention.",
+    "expected_paper": "attention.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "What English-to-German BLEU score does the Transformer report?",
+    "expected_answer": "28.4 BLEU.",
+    "expected_paper": "attention.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "What English-to-French BLEU score does the Transformer report?",
+    "expected_answer": "41.8 BLEU.",
+    "expected_paper": "attention.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "How many layers are in the Transformer encoder stack?",
+    "expected_answer": "Six identical layers.",
+    "expected_paper": "attention.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "How many attention heads does the base Transformer use?",
+    "expected_answer": "Eight parallel attention heads.",
+    "expected_paper": "attention.pdf",
+    "expected_page": 5
+  },
+  {
+    "question": "Which functions encode position in the Transformer?",
+    "expected_answer": "Sine and cosine functions of different frequencies.",
+    "expected_paper": "attention.pdf",
+    "expected_page": 6
+  },
+  {
+    "question": "What does BERT stand for?",
+    "expected_answer": "Bidirectional Encoder Representations from Transformers.",
+    "expected_paper": "bert.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "What GLUE score does BERT report in its abstract?",
+    "expected_answer": "80.5 percent.",
+    "expected_paper": "bert.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "How many layers and attention heads does BERT BASE have?",
+    "expected_answer": "12 layers and 12 attention heads.",
+    "expected_paper": "bert.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What vocabulary size does BERT use for WordPiece embeddings?",
+    "expected_answer": "30000 tokens.",
+    "expected_paper": "bert.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "What percentage of WordPiece tokens does BERT select for masked prediction?",
+    "expected_answer": "15 percent of WordPiece tokens.",
+    "expected_paper": "bert.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "Which two corpora are used for BERT pre-training?",
+    "expected_answer": "BooksCorpus and English Wikipedia.",
+    "expected_paper": "bert.pdf",
+    "expected_page": 5
+  }
+]

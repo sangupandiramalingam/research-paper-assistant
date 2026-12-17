@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+papers/
+*.pdf
+*.faiss
+*.pkl
+.streamlit/
+results.csv
