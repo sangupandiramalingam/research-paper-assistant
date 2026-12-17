@@ -42,12 +42,24 @@ python evaluate.py
 
 The first command uses simulated PDF loading and embeddings. The second runs real retrieval without Ollama. The third generates answers and overwrites `results.csv` as it goes. Generation errors count as zero and trigger a nonzero exit at the end.
 
-## Local checks
+## Evaluation on the two reference papers
 
-Python 3.11.9 passed the dependency check, three unit tests and a Streamlit startup smoke test. The tests exercise incremental indexing and filtering, empty selection and an unknown citation. The two PDFs produced **163 chunks**. The expected paper and page appeared in the top four chunks for **7 of 12 questions** (58.3%). Questions 1, 6, 7, 8 and 12 missed. An answer can appear on other pages too.
+A new local run with Llama 3.2 3B completed 12 questions without execution errors. The two PDFs produced 163 chunks. [Review the answers and grading reasons](review.json) or run `python score.py` to tally the recorded grades.
 
-The recovered version completed all 12 prompts locally with zero execution failures, mean citation relevance of 0.750 and mean answer similarity of 0.479. The publication copy was retested for retrieval only on these questions. Question 5 shows a generation error. Even with the expected page retrieved, the model answered 12 attention heads where the reference says eight. Citation relevance counts the share of matched chunks from the expected paper. Answer similarity averages keyword coverage and nonnegative embedding cosine similarity. Neither checks factual correctness.
+| Measure | Result | What it checks |
+|---|---:|---|
+| Top-four retrieval | 7/12 | The reference paper and page occurred among four excerpts. |
+| Expected page cited | 3/12 | A matched label in the answer named that exact page. |
+| Citation relevance | 0.833 | Mean share of cited chunks from the expected paper, counting no match as zero. |
+| Answer similarity | 0.485 | Average of keyword overlap and nonnegative embedding cosine similarity. |
+| Strict reference accuracy | 6/12 | Only fully correct answers count. Four were wrong, one partial and one abstained. |
+
+I used an AI-assisted review against the supplied reference answers. A response must include all requested facts with no contradictory answer. Partial, incorrect, abstained and failed cases count as zero. Question 12 missed the English qualifier for Wikipedia. Question 10 got the vocabulary size right despite a malformed citation. Question 5 retrieved the expected page but gave 12 heads instead of eight. Matching a label cannot establish support. The same fact may occur on multiple pages. These are small-sample results with no independent human grading. Model versions and PDF editions can affect reproduction.
+
+For a new run, use `python score.py fresh.json --prepare results.csv`. Review each generated answer and enter a reason and one verdict per item (correct, partial, incorrect, abstained or error). Then run `python score.py fresh.json`. Keep private output local. The scorer rejects missing rows, reordered questions and inconsistent failure flags.
+
+Five unit tests passed on Python 3.11.9, covering indexing, filtering, unknown citations, grading and incomplete reviews. The full generation run used the same updated sources with the two reference PDFs in a separate test folder.
 
 ## Project history
 
-Recovered from an existing local Streamlit project. AI assisted with review, safer file handling, session indexing, the retrieval-only evaluation, tests and documentation.
+Recovered from a local Streamlit project. The explicit grading rubric, expected-page citation check and prompt revision are subsequent portfolio improvements. AI assisted with the code, tests, grading and documentation.

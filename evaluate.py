@@ -7,7 +7,7 @@ import re
 import rag
 
 
-def accuracy(answer, expected, embeddings):
+def similarity(answer, expected, embeddings):
     # Lexical coverage ignores common words; cosine also rewards paraphrases.
     stop = set("a an the of to in and is are was were for with on from".split())
     tokens = lambda text: set(re.findall(r"\b\w+\b", text.lower())) - stop
@@ -56,12 +56,14 @@ def main():
             answer, cited = rag.generate(llm, item["question"], chunks)
             relevance = sum(d.metadata["paper"] == item["expected_paper"]
                             for d in cited) / max(1, len(cited))
-            coverage, cosine, score = accuracy(answer, item["expected_answer"], embeddings)
+            coverage, cosine, score = similarity(answer, item["expected_answer"], embeddings)
             error = ""
         except Exception as exc:
             answer, cited, relevance, coverage, cosine, score = "", [], 0, 0, 0, 0
             error = str(exc)
-        rows.append({**item, "retrieval_hit": hit, "citation_relevance": relevance,
+        expected_label = f"[{item['expected_paper']}, page {item['expected_page']}]"
+        page_cited = int(expected_label in set(map(rag.label, cited)))
+        rows.append({**item, "expected_page_cited": page_cited, "retrieval_hit": hit, "citation_relevance": relevance,
                      "keyword_coverage": coverage, "cosine_similarity": cosine,
                      "answer_similarity": score, "generated_answer": answer,
                      "citations": "; ".join(dict.fromkeys(map(rag.label, cited))),
@@ -73,7 +75,7 @@ def main():
             writer = csv.DictWriter(file, fieldnames=rows[0].keys())
             writer.writeheader()
             writer.writerows(rows)
-    for metric in ("retrieval_hit", "citation_relevance", "answer_similarity"):
+    for metric in ("retrieval_hit", "expected_page_cited", "citation_relevance", "answer_similarity"):
         print(f"Mean {metric}: {sum(r[metric] for r in rows)/len(rows):.3f}")
     failures = sum(bool(r["error"]) for r in rows)
     print(f"Saved results.csv; {failures} generation failures (scored zero).")
